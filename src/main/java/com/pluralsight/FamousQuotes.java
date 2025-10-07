@@ -1,11 +1,15 @@
 package com.pluralsight;
 
+import java.util.Random;
 import java.util.Scanner;
 
 public class FamousQuotes {
 
     // Create an array of strings to store 10 quotes
     public static String[] stringArr = new String[10];
+
+    // create a random object
+    public static Random random = new Random();
 
     public static void main(String[] args) {
 
@@ -31,14 +35,23 @@ public class FamousQuotes {
 
                 // Prompt user for selection
                 System.out.println("Select a number from 1-10");
-                int numSelect = Integer.parseInt(input.nextLine());
-
-                // Print out quote based on selection
-                System.out.println(stringArr[numSelect - 1]);
+                System.out.println("Or enter 'r' for random");
+                String select = input.nextLine();
 
 
-                // clear buffer
-                //input.nextLine();
+                if (select.equalsIgnoreCase("r") || select.equalsIgnoreCase("random")) {
+
+                    // print out a quote using random to select an integer from 0-9
+                    System.out.println(stringArr[random.nextInt(9)]);
+
+                } else {
+                    // parse the selection for a number  and print the selected quote
+                    int numSelect = Integer.parseInt(select);
+
+                    // Print out quote based on selection
+                    System.out.println(stringArr[numSelect - 1]);
+
+                }
 
                 // prompt for another input and get the first char in the response (y or n)
                 System.out.print("Do you want to see another quote?(y/n) ");
