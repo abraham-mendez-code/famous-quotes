@@ -1,11 +1,16 @@
 package com.pluralsight;
 
+import java.util.Scanner;
+
 public class FamousQuotes {
 
     // Create an array of strings to store 10 quotes
     public static String[] stringArr = new String[10];
 
     public static void main(String[] args) {
+
+        // create a scanner for user input
+        Scanner input = new Scanner(System.in);
 
         // Add 10 of your favorite quotes to the array,
         // \033[3m begins italics format on supported consoles
@@ -20,6 +25,11 @@ public class FamousQuotes {
         stringArr[7] = "\033[3m\"Be yourself; everyone else is already taken.\" - Oscar Wilde\033[0m";
         stringArr[8] = "\033[3m\"Education is the most powerful weapon which you can use to change the world.\" - Nelson Mandela\033[0m";
         stringArr[9] = "\033[3m\"The future belongs to those who believe in the beauty of their dreams.\" - Eleanor Roosevelt\033[0m";
+
+        System.out.println("Select a number from 1-10");
+        int selection = Integer.parseInt(input.nextLine());
+
+        System.out.println(stringArr[selection-1]);
 
     }
 
